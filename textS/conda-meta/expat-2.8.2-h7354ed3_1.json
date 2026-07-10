@@ -1,0 +1,52 @@
+{
+  "build": "h7354ed3_1",
+  "build_number": 1,
+  "channel": "https://repo.anaconda.com/pkgs/main/linux-64",
+  "constrains": [],
+  "depends": [
+    "__glibc >=2.28,<3.0.a0",
+    "libexpat 2.8.2 h7354ed3_1",
+    "libgcc >=14",
+    "libstdcxx >=14"
+  ],
+  "extracted_package_dir": "/home/deeptensor/anaconda3/pkgs/expat-2.8.2-h7354ed3_1",
+  "files": [
+    "bin/xmlwf",
+    "share/man/man1/xmlwf.1"
+  ],
+  "fn": "expat-2.8.2-h7354ed3_1.conda",
+  "license": "MIT",
+  "link": {
+    "source": "/home/deeptensor/anaconda3/pkgs/expat-2.8.2-h7354ed3_1",
+    "type": 1
+  },
+  "md5": "0023df86c74b6e24a54f1d8122fb4ae9",
+  "name": "expat",
+  "package_tarball_full_path": "/home/deeptensor/anaconda3/pkgs/expat-2.8.2-h7354ed3_1.conda",
+  "paths_data": {
+    "paths": [
+      {
+        "_path": "bin/xmlwf",
+        "path_type": "hardlink",
+        "sha256": "018ffb8dd377d178447e925a5ce24cfe20689dde6cdd2ed9d7265c870d87f195",
+        "sha256_in_prefix": "018ffb8dd377d178447e925a5ce24cfe20689dde6cdd2ed9d7265c870d87f195",
+        "size_in_bytes": 47144
+      },
+      {
+        "_path": "share/man/man1/xmlwf.1",
+        "path_type": "hardlink",
+        "sha256": "aed8b16363d75877921cfcedc263a45f4b9b50b039bbb235f9748d0d161bd1f7",
+        "sha256_in_prefix": "aed8b16363d75877921cfcedc263a45f4b9b50b039bbb235f9748d0d161bd1f7",
+        "size_in_bytes": 11511
+      }
+    ],
+    "paths_version": 1
+  },
+  "requested_spec": "None",
+  "sha256": "5af0c8949041bb755807b43fd9e70436fa9f5e9ca56f92f5841bdcb9c902f347",
+  "size": 24966,
+  "subdir": "linux-64",
+  "timestamp": 1782817634000,
+  "url": "https://repo.anaconda.com/pkgs/main/linux-64/expat-2.8.2-h7354ed3_1.conda",
+  "version": "2.8.2"
+}

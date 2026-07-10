@@ -1,0 +1,7 @@
+prefix=/home/deeptensor/Desktop/Text Summarization/Text_Summarizer/textS
+includedir=${prefix}/include
+ 
+Name: DRI3Proto
+Description: DRI3 extension headers
+Version: 1.4
+Cflags: -I${includedir}
