@@ -1,57 +1,62 @@
 import os
-from box.exceptions import BoxValueError
 import yaml
-import Text_Summarizer.logging as logging
-from ensure import ensure_annotations
-from box import ConfigBox
 from pathlib import Path
 from typing import Any
 
-@ensure_annotations
+from box import ConfigBox
+from box.exceptions import BoxValueError
+
+from src.Text_Summarizer.logging import logger
+
+
 def read_yaml(path_to_yaml: Path) -> ConfigBox:
     """
-    Reads a yaml file and returns a ConfigBox object.
+    Reads a YAML file and returns a ConfigBox object.
 
     Args:
-        path_to_yaml (Path): Path to the yaml file.
+        path_to_yaml (Path): Path to the YAML file.
+
+    Returns:
+        ConfigBox: YAML content wrapped in ConfigBox.
     """
     try:
         with open(path_to_yaml, "r") as yaml_file:
             content = yaml.safe_load(yaml_file)
-            logging.getLogger("text_summarizer_logger").info(f"YAML file {path_to_yaml} read successfully.")
+            logger.info(f"YAML file {path_to_yaml} loaded successfully.")
             return ConfigBox(content)
-    except BoxValueError as e:
-        logging.getLogger("text_summarizer_logger").error(f"Error occurred while reading YAML file: {e}")
-        raise ValueError(f"Error occurred while reading YAML file: {e}")
-    except Exception as e:
-        logging.getLogger("text_summarizer_logger").error(f"Error occurred while reading YAML file: {e}")
-        raise e
-    
 
-@ensure_annotations
-def create_directories(path_to_directories: list, verbose=True):
+    except BoxValueError as e:
+        logger.error(f"Error occurred while reading YAML file: {e}")
+        raise ValueError(f"Error occurred while reading YAML file: {e}")
+
+    except Exception as e:
+        logger.error(f"Unexpected error while reading YAML file: {e}")
+        raise
+
+
+def create_directories(path_to_directories: list, verbose: bool = True):
     """
-    Creates directories if they don't exist.
+    Creates directories if they do not already exist.
 
     Args:
-        path_to_directories (list): List of directory paths to create.
-        verbose (bool): If True, logs the creation of directories.
+        path_to_directories (list): List of directory paths.
+        verbose (bool): Whether to log directory creation.
     """
     for path in path_to_directories:
         os.makedirs(path, exist_ok=True)
         if verbose:
-            logging.getLogger("text_summarizer_logger").info(f"Directory created at: {path}")
+            logger.info(f"Created directory at: {path}")
 
-@ensure_annotations
+
 def get_size(path: Path) -> str:
     """
-    Returns the size of the file or directory at the given path in a human-readable format.
+    Returns the file size in KB.
 
     Args:
-        path (Path): Path to the file or directory.
+        path (Path): Path to the file.
+
+    Returns:
+        str: Human-readable file size.
     """
-    size_in_bytes = os.path.getsize(path)
-    for unit in ['B', 'KB', 'MB', 'GB', 'TB']:
-        if size_in_bytes < 1024:
-            return f"{size_in_bytes:.2f} {unit}"
-        size_in_bytes /= 1024
+    size_in_kb = round(os.path.getsize(path) / 1024)
+    return f"~ {size_in_kb} KB"
